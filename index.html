@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sem117_</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8f9fa;--surface:#fff;--border:#e9ecef;--border2:#dee2e6;
+  --text:#1a1a2e;--text2:#6c757d;--text3:#adb5bd;
+  --accent:#000;--accent2:#333;
+  --radius:16px;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-hover:0 10px 40px rgba(0,0,0,.08);
+  --font:'Inter',-apple-system,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);
+  line-height:1.6;-webkit-font-smoothing:antialiased
+}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;background:rgba(255,255,255,.8);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border)
+}
+nav .logo{font-weight:800;font-size:1.1rem;letter-spacing:-.5px}
+nav .links{display:flex;gap:4px}
+nav .links a{
+  color:var(--text2);text-decoration:none;padding:6px 14px;
+  font-size:.85rem;font-weight:500;border-radius:8px;transition:.2s
+}
+nav .links a:hover{color:var(--text);background:var(--border)}
+.lang-toggle{
+  background:none;border:1px solid var(--border);color:var(--text2);
+  padding:5px 12px;border-radius:8px;cursor:pointer;font-size:.8rem;
+  font-weight:500;transition:.2s
+}
+.lang-toggle:hover{border-color:var(--text);color:var(--text)}
+
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:80px 24px 40px;max-width:640px;margin:0 auto
+}
+.hero-avatar{
+  width:100px;height:100px;border-radius:50%;object-fit:cover;
+  margin-bottom:24px;border:3px solid var(--border);transition:.3s
+}
+.hero-avatar:hover{transform:scale(1.05)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:8px}
+.hero .sub{font-size:1.1rem;color:var(--text2);max-width:480px;margin-bottom:28px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 24px;
+  border-radius:12px;font-weight:600;font-size:.9rem;text-decoration:none;
+  transition:.2s;cursor:pointer;border:none
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-outline{background:var(--surface);border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--text);transform:translateY(-1px)}
+.hero-stats{
+  display:flex;gap:32px;margin-top:40px;padding-top:32px;
+  border-top:1px solid var(--border);width:100%;justify-content:center
+}
+.hero-stat{text-align:center}
+.hero-stat .num{font-size:1.5rem;font-weight:800;letter-spacing:-1px}
+.hero-stat .lbl{font-size:.8rem;color:var(--text2);font-weight:500}
+
+section{padding:80px 24px}
+.container{max-width:960px;margin:0 auto}
+.section-label{
+  font-size:.75rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:3px;color:var(--text3);margin-bottom:4px
+}
+.section-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-1px;margin-bottom:8px}
+.section-desc{color:var(--text2);font-size:.95rem;margin-bottom:32px}
+
+.about-content{max-width:620px}
+.about-content p{color:var(--text2);margin-bottom:16px;font-size:.95rem;line-height:1.8}
+.about-content p strong{color:var(--text);font-weight:600}
+.lang-content{display:none}.lang-content.active{display:block}
+
+.social{
+  display:flex;gap:8px;margin-top:24px;flex-wrap:wrap
+}
+.social a{
+  display:flex;align-items:center;gap:6px;padding:8px 16px;
+  border-radius:10px;background:var(--surface);border:1px solid var(--border);
+  color:var(--text2);text-decoration:none;font-size:.85rem;font-weight:500;transition:.2s
+}
+.social a:hover{border-color:var(--text);color:var(--text);transform:translateY(-1px)}
+
+.video-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:12px
+}
+.video-card{
+  background:var(--surface);border-radius:12px;overflow:hidden;
+  border:1px solid var(--border);transition:.2s;cursor:pointer
+}
+.video-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.video-thumb{
+  position:relative;width:100%;aspect-ratio:16/9;
+  background:var(--border);overflow:hidden
+}
+.video-thumb img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.video-card:hover .video-thumb img{transform:scale(1.03)}
+.video-thumb .play-overlay{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.2);opacity:0;transition:.2s
+}
+.video-card:hover .play-overlay{opacity:1}
+.play-overlay span{
+  width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.9);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;color:#000
+}
+.video-info{padding:12px 14px}
+.video-info h3{font-size:.9rem;font-weight:600;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.video-info .meta{font-size:.8rem;color:var(--text3);font-weight:500}
+
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:24px
+}
+.modal-overlay.open{display:flex}
+.modal-content{
+  background:var(--surface);border-radius:12px;max-width:800px;
+  width:100%;overflow:hidden;animation:fadeIn .2s ease
+}
+@keyframes fadeIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.modal-content iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.modal-close{
+  position:absolute;top:16px;right:16px;width:36px;height:36px;
+  border-radius:50%;border:none;background:rgba(0,0,0,.5);color:#fff;
+  font-size:1.1rem;cursor:pointer;transition:.2s
+}
+.modal-close:hover{background:#000}
+
+footer{
+  text-align:center;padding:32px 24px;border-top:1px solid var(--border);
+  color:var(--text3);font-size:.8rem
+}
+footer strong{color:var(--text2);font-weight:600}
+
+@media(max-width:640px){
+  .hero-stats{gap:20px;flex-wrap:wrap}
+  .video-grid{grid-template-columns:1fr}
+  nav .links a{padding:6px 10px;font-size:.8rem}
+  section{padding:48px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">sem117_</div>
+  <div class="links">
+    <a href="#about">about</a>
+    <a href="#videos">video</a>
+    <a href="community.html">community</a>
+  </div>
+  <button class="lang-toggle" id="langToggle">EN</button>
+</nav>
+
+<section class="hero">
+  <img class="hero-avatar" id="avatarImg" src="" alt="Sem117_">
+  <h1>Sem117_</h1>
+  <p class="sub" id="heroSub">contenuti gaming, Minecraft e creatività.</p>
+  <div class="hero-actions">
+    <a href="https://www.youtube.com/@Sem117-u1n" target="_blank" class="btn btn-primary">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6a3 3 0 0 0-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+      YouTube
+    </a>
+    <a href="#videos" class="btn btn-outline">ultimi video</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num" id="subCount">61</div><div class="lbl">iscritti</div></div>
+    <div class="hero-stat"><div class="num" id="vidCount">96</div><div class="lbl">video</div></div>
+    <div class="hero-stat"><div class="num">IT</div><div class="lbl">italia</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-label">about</div>
+    <h2 class="section-title">chi sono</h2>
+    <div class="about-content">
+      <div class="lang-content it active" id="bioIt"></div>
+      <div class="lang-content en" id="bioEn"></div>
+      <div class="social">
+        <a href="https://www.youtube.com/@Sem117-u1n" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6a3 3 0 0 0-2.1 2.1C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+          YouTube
+        </a>
+        <a href="https://discord.gg/9Z7grYnuzq" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.5c-1.5-.7-3.1-1.2-4.8-1.5-.2.4-.5.9-.7 1.4-1.8-.3-3.6-.3-5.4 0-.2-.5-.4-.9-.7-1.4-1.7.3-3.3.8-4.8 1.5C1.1 9.5.3 14.3.6 19c2 1.5 4.3 2.5 6.7 3.1.5-.7 1-1.5 1.4-2.3-.8-.3-1.5-.7-2.2-1.1.2-.1.4-.3.6-.4 3.8 1.8 8.2 1.8 12 0 .2.1.4.3.6.4-.7.4-1.4.8-2.2 1.1.4.8.9 1.6 1.4 2.3 2.4-.6 4.7-1.6 6.7-3.1.4-5.5-.6-10.3-2.5-14.5zM8.6 16.7c-1.2 0-2.1-1.1-2.1-2.5s.9-2.5 2.1-2.5 2.1 1.1 2.1 2.5-.9 2.5-2.1 2.5zm6.8 0c-1.2 0-2.1-1.1-2.1-2.5s.9-2.5 2.1-2.5 2.1 1.1 2.1 2.5-.9 2.5-2.1 2.5z"/></svg>
+          Discord
+        </a>
+        <a href="https://whatsapp.com/channel/0029Vb6265JBKfi6tLkFIp2a" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.3c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.2-.8 1-.9 1.1-.1.2-.3.2-.6.1-1.5-.7-2.8-1.6-3.9-2.7-.3-.3-.5-.6-.7-.9-.1-.2 0-.4.1-.5.1-.1.2-.3.3-.4.1-.1.1-.2.2-.3.1-.1.1-.3 0-.4-.1-.1-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.5c-.2 0-.5.1-.7.3-.5.5-.9 1.3-.9 2 .1.9.6 1.7 1.1 2.3.1.1 1.7 2.5 4.1 3.5.6.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3zM12 1C5.9 1 1 5.9 1 12c0 2.2.6 4.3 1.7 6.1L1 23l5.1-1.6c1.8 1 3.8 1.5 5.9 1.5 6.1 0 11-4.9 11-11S18.1 1 12 1zm0 20c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.1 1 .8-3-.2-.4C2.6 16.2 2 14.2 2 12 2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://tiktok.com/@.sem117_" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          TikTok
+        </a>
+        <a href="https://www.twitch.tv/sem117_" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
+          Twitch
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <div class="section-label">contenuti</div>
+    <h2 class="section-title" id="videoTitle">video recenti</h2>
+    <p class="section-desc" id="videoDesc">Gli ultimi video pubblicati sul canale.</p>
+    <div style="display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap">
+      <button class="filter-btn active" data-filter="recent" style="padding:7px 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text);transition:.2s">più recenti</button>
+      <button class="filter-btn" data-filter="popular" style="padding:7px 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text2);transition:.2s">più visti</button>
+      <button class="filter-btn" data-filter="recommended" style="padding:7px 18px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;color:var(--text2);transition:.2s">consigliati</button>
+    </div>
+    <div class="video-grid" id="videoGrid"></div>
+  </div>
+</section>
+
+<footer><strong>Sem117_</strong> &mdash; content creator &copy; 2026</footer>
+
+<div class="modal-overlay" id="videoModal">
+  <button class="modal-close" onclick="closeVideo()">✕</button>
+  <div class="modal-content">
+    <iframe id="modalIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+const API_KEY = 'AIzaSyD20mlu21fNMCUOKVLEhffbYvgxW3fhyjg'; // ← metti qui la tua chiave YouTube
+const CHANNEL_ID = 'UCJIeMCg4f1OmIml1YOZbHJw';
+const AVATAR = 'https://yt3.googleusercontent.com/8eQ6yBY2CY_mLiRJ9fOKjk51MQC1aqkn4zDCyRy9rf59PZrGzYYGms8BEuX4iLNhQw2RvMfl_Q=s900-c-k-c0x00ffffff-no-rj';
+const VIDEOS = [
+  { id:'vT5c-hG_TDY', title:'CREO un BIOMA CUSTOM #14', views:153, date:'2026-06-20' },
+  { id:'vtJ5GpTkui4', title:'IL NUOVO BIOMA È PAZZESCO!!!! #13', views:143, date:'2026-06-18' },
+  { id:'DOck9BHCR-I', title:'PRIMO al MONDO a fare BOLT PRESTIGIO 3', views:228, date:'2026-06-15' },
+  { id:'zs4_9OCukaQ', title:'HO APERTO IL MIO SUPERMERCATO - SUPERMARKET TOGETHER', views:164, date:'2026-06-12' },
+  { id:'YV3IH_2Hbt8', title:'Il NUOVO AGGIORNAMENTO È INCREDIBILE - collab adidas', views:35, date:'2026-06-10' },
+  { id:'KcfhWPhjkXg', title:'HO TUTTI GLI SPIRITELLI su fortnite', views:23, date:'2026-06-08' },
+  { id:'NqmGQ83QEhM', title:'CREO un BIOMA CUSTOM #15', views:0, date:'2026-06-05' },
+  { id:'lElegFe6PSg', title:'MINECRAFT - la base segreta', views:0, date:'2026-06-03' },
+  { id:'C2DLR9Zjbuc', title:'CREO un BIOMA CUSTOM #12', views:0, date:'2026-05-30' },
+  { id:'yxfkz7H2-wE', title:'CREO un BIOMA CUSTOM #11', views:0, date:'2026-05-28' },
+  { id:'mp1ksTPoPF4', title:'CREO un BIOMA CUSTOM #10', views:0, date:'2026-05-25' },
+  { id:'PWFbNNN9rUk', title:'CREO un BIOMA CUSTOM #9', views:0, date:'2026-05-22' },
+];
+
+document.getElementById('avatarImg').src = AVATAR;
+
+let currentFilter = 'recent';
+let allVideos = [...VIDEOS];
+const SHOWN = 6;
+
+function getFilteredVideos(filter) {
+  let sorted = [...allVideos];
+  if (filter === 'recent') sorted.sort((a,b) => b.date.localeCompare(a.date));
+  else if (filter === 'popular') sorted.sort((a,b) => b.views - a.views);
+  else if (filter === 'recommended') {
+    sorted.sort((a,b) => {
+      const score = v => v.views * 0.6 + (1 - new Date(v.date).getTime() / new Date('2026-12-31').getTime()) * 0.4;
+      return score(b) - score(a);
+    });
+  }
+  return sorted.slice(0, SHOWN);
+}
+
+function renderVideos(filter) {
+  const grid = document.getElementById('videoGrid');
+  grid.innerHTML = '';
+  const list = getFilteredVideos(filter);
+  list.forEach(v => {
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.onclick = () => openVideo(v.id);
+    const label = v.views > 0 ? `${v.views} views` : 'nuovo';
+    card.innerHTML = `
+      <div class="video-thumb">
+        <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
+        <div class="play-overlay"><span>▶</span></div>
+      </div>
+      <div class="video-info">
+        <h3>${v.title}</h3>
+        <div class="meta">${label}</div>
+      </div>`;
+    grid.appendChild(card);
+    setTimeout(() => { card.style.opacity = '1'; card.style.transform = 'translateY(0)'; }, 50);
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const active = b.dataset.filter === filter;
+    b.style.background = active ? 'var(--accent)' : 'var(--surface)';
+    b.style.color = active ? '#fff' : 'var(--text2)';
+    b.style.borderColor = active ? 'var(--accent)' : 'var(--border)';
+  });
+}
+renderVideos('recent');
+
+// === STATS ===
+async function fetchStats() {
+  if (!API_KEY) return;
+  try {
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${API_KEY}`);
+    if (!r.ok) throw Error();
+    const d = await r.json();
+    if (d.items && d.items[0]) {
+      const s = d.items[0].statistics;
+      document.getElementById('subCount').textContent = parseInt(s.subscriberCount || 0).toLocaleString();
+      document.getElementById('vidCount').textContent = s.videoCount || '0';
+    }
+  } catch {}
+}
+fetchStats();
+setInterval(fetchStats, 120000);
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter;
+    renderVideos(currentFilter);
+  });
+});
+
+async function checkNewVideos() {
+  try {
+    const r = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&channelId=UCJIeMCg4f1OmIml1YOZbHJw&order=date&maxResults=3&type=video&key=${API_KEY}`);
+    if (!r.ok) throw Error();
+    const d = await r.json();
+    const items = d.items || [];
+    let changed = false;
+    items.forEach(item => {
+      const id = item.id.videoId;
+      if (!allVideos.some(v => v.id === id)) {
+        allVideos.unshift({
+          id,
+          title: item.snippet.title,
+          views: 0,
+          date: item.snippet.publishedAt.slice(0,10)
+        });
+        changed = true;
+      }
+    });
+    if (changed) {
+      allVideos.sort((a,b) => b.date.localeCompare(a.date));
+      renderVideos(currentFilter);
+    }
+  } catch {}
+}
+setInterval(checkNewVideos, 60000);
+checkNewVideos();
+
+function openVideo(id) {
+  const modal = document.getElementById('videoModal');
+  modal.querySelector('iframe').src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeVideo() {
+  const modal = document.getElementById('videoModal');
+  modal.classList.remove('open');
+  modal.querySelector('iframe').src = '';
+  document.body.style.overflow = '';
+}
+document.getElementById('videoModal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeVideo();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideo(); });
+
+const i18n = {
+  it: {
+    heroSub: 'contenuti gaming, Minecraft e creatività.',
+    videoDesc: 'Gli ultimi video pubblicati sul canale.',
+    bio: '<p>Hey, sono <strong>Sem117_</strong> — un content creator italiano che passa il tempo a costruire cose strane in <strong>Minecraft</strong>, aprire casse in <strong>Fortnite</strong> e provare giochi casuali come <strong>Supermarket Together</strong>.</p><p>Sul canale trovi principalmente serie Minecraft con biomi custom, sfide e costruzioni. Ogni tanto butto anche qualcosa su Fortnite o altri giochi che mi girano. Cerco di tenere tutto semplice e divertente, senza troppe pretese.</p><p>Se ti va, passa sul canale — magari un video ti strappa un sorriso.</p>'
+  },
+  en: {
+    heroSub: 'gaming, Minecraft and creativity.',
+    videoDesc: 'Latest videos from the channel.',
+    bio: '<p>Hey, I\'m <strong>Sem117_</strong> — an Italian content creator who spends his time building weird stuff in <strong>Minecraft</strong>, opening loot in <strong>Fortnite</strong>, and trying random games like <strong>Supermarket Together</strong>.</p><p>On the channel you\'ll find mainly Minecraft series with custom biomes, challenges, and builds. Sometimes I throw in some Fortnite or other games I\'m into. I try to keep everything simple and fun, nothing too serious.</p><p>If you feel like it, stop by the channel — maybe a video will make you smile.</p>'
+  }
+};
+
+let lang = 'it';
+function applyLang(l) {
+  lang = l;
+  document.getElementById('heroSub').textContent = i18n[l].heroSub;
+  document.getElementById('videoDesc').textContent = i18n[l].videoDesc;
+  document.getElementById('bioIt').innerHTML = i18n.it.bio;
+  document.getElementById('bioEn').innerHTML = i18n.en.bio;
+  document.querySelectorAll('.lang-content').forEach(el => el.classList.toggle('active', el.classList.contains(l)));
+  document.getElementById('langToggle').textContent = l === 'it' ? 'EN' : 'IT';
+}
+document.getElementById('langToggle').addEventListener('click', () => applyLang(lang === 'it' ? 'en' : 'it'));
+applyLang('it');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: .1 });
+document.querySelectorAll('section,.video-card').forEach(el => {
+  el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>

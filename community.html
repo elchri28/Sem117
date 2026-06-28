@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community — Sem117_</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f8f9fa;--surface:#fff;--border:#e9ecef;--text:#1a1a2e;--text2:#6c757d;--text3:#adb5bd;--accent:#000;--accent2:#333;--font:'Inter',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;background:rgba(255,255,255,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)
+}
+nav .logo{font-weight:800;font-size:1.1rem;letter-spacing:-.5px;text-decoration:none;color:var(--text)}
+nav .links{display:flex;gap:4px}
+nav .links a{
+  color:var(--text2);text-decoration:none;padding:6px 14px;font-size:.85rem;
+  font-weight:500;border-radius:8px;transition:.2s
+}
+nav .links a:hover{color:var(--text);background:var(--border)}
+nav .links a.active{color:var(--text);background:var(--border)}
+
+.hero-section{
+  padding:100px 24px 48px;text-align:center;max-width:600px;margin:0 auto
+}
+.hero-section h1{font-size:clamp(2rem,5vw,3rem);font-weight:900;letter-spacing:-1.5px;margin-bottom:8px}
+.hero-section p{color:var(--text2);font-size:1rem}
+
+.tabs-wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.tabs{display:flex;gap:4px;margin-bottom:24px;border-bottom:1px solid var(--border)}
+.tab{
+  padding:10px 24px;font-size:.85rem;font-weight:600;cursor:pointer;border:none;
+  background:none;color:var(--text2);border-bottom:2px solid transparent;transition:.2s;position:relative
+}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--text);border-bottom-color:var(--accent)}
+.tab .count{
+  display:inline-block;font-size:.7rem;font-weight:700;background:var(--border);
+  color:var(--text2);padding:1px 8px;border-radius:100px;margin-left:4px
+}
+.tab.active .count{background:var(--accent);color:#fff}
+
+.content-wrap{max-width:720px;margin:0 auto;padding:0 24px 80px}
+
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:24px;margin-bottom:16px;transition:.25s;animation:slideUp .35s ease
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{box-shadow:0 4px 24px rgba(0,0,0,.06)}
+.card-badges{margin-bottom:10px}
+.badge{
+  display:inline-block;font-size:.7rem;font-weight:700;padding:3px 12px;
+  border-radius:100px;text-transform:uppercase;letter-spacing:.3px
+}
+.badge-poll{background:#e0f2fe;color:#0369a1}
+.badge-spoiler{background:#fae8ff;color:#a21caf}
+.badge-message{background:#dcfce7;color:#15803d}
+.card-question{font-size:1.05rem;font-weight:700;margin-bottom:14px;line-height:1.4}
+
+.poll-option{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;margin:6px 0;
+  border-radius:10px;cursor:pointer;transition:.2s;position:relative;
+  border:1.5px solid var(--border);overflow:hidden
+}
+.poll-option:hover{border-color:var(--text3)}
+.poll-option-bar{
+  position:absolute;top:0;left:0;bottom:0;background:#eef2ff;
+  transition:width .6s ease;border-radius:10px;z-index:0
+}
+.poll-option-text{position:relative;z-index:1;font-size:.9rem;font-weight:500;flex:1}
+.poll-option-pct{position:relative;z-index:1;font-size:.8rem;color:var(--text2);font-weight:700;min-width:48px;text-align:right}
+.poll-option input[type="radio"]{position:relative;z-index:1;accent-color:var(--accent);width:18px;height:18px;cursor:pointer}
+.poll-option label{position:relative;z-index:1;flex:1;cursor:pointer;font-size:.9rem;font-weight:500}
+
+.vote-btn{
+  margin-top:12px;padding:10px 28px;border-radius:10px;border:none;
+  background:var(--accent);color:#fff;font-weight:600;font-size:.88rem;
+  cursor:pointer;transition:.2s
+}
+.vote-btn:hover{opacity:.85;transform:translateY(-1px)}
+.vote-btn:disabled{background:var(--border);color:var(--text3);cursor:default;transform:none}
+
+.spoiler-box{position:relative}
+.spoiler-blur{
+  padding:16px;border-radius:10px;background:repeating-linear-gradient(0deg,transparent,transparent 10px,rgba(0,0,0,.02) 10px,rgba(0,0,0,.02) 12px);
+  cursor:pointer;user-select:none;transition:.3s;border:1.5px dashed var(--border);text-align:center;color:transparent
+}
+.spoiler-blur::before{content:'👀 clicca per rivelare lo spoiler';display:block;color:var(--text3);font-weight:500;font-size:.85rem}
+.spoiler-blur.revealed{
+  background:transparent;cursor:default;user-select:text;color:inherit;border-color:transparent;text-align:left
+}
+.spoiler-blur.revealed::before{display:none}
+
+.card-meta{font-size:.8rem;color:var(--text3);margin-top:12px;display:flex;align-items:center;gap:8px}
+.card-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--border);display:inline-block}
+
+.voted-text{font-size:.82rem;color:var(--text3);margin-top:10px;font-weight:500}
+
+.empty-state{
+  text-align:center;padding:80px 20px;color:var(--text3)
+}
+.empty-state .icon{font-size:3rem;margin-bottom:12px}
+.empty-state p{font-size:.9rem}
+
+.admin-bar{
+  position:fixed;bottom:24px;right:24px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;gap:8px
+}
+.admin-btn{
+  width:48px;height:48px;border-radius:50%;border:none;
+  background:var(--accent);color:#fff;font-size:1.3rem;cursor:pointer;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);transition:.2s
+}
+.admin-btn:hover{transform:scale(1.05);box-shadow:0 6px 28px rgba(0,0,0,.2)}
+
+.admin-panel{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px
+}
+.admin-panel.open{display:flex}
+.admin-box{
+  background:var(--surface);border-radius:20px;padding:32px;width:100%;max-width:480px;
+  max-height:90vh;overflow-y:auto;animation:fadeIn .25s ease;position:relative
+}
+@keyframes fadeIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.admin-box h2{font-size:1.3rem;font-weight:700;margin-bottom:16px}
+.admin-box label{font-size:.82rem;font-weight:600;display:block;margin:14px 0 4px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px}
+.admin-box input,.admin-box textarea,.admin-box select{
+  width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);
+  font-family:var(--font);font-size:.9rem;transition:.2s;background:var(--bg)
+}
+.admin-box input:focus,.admin-box textarea:focus{outline:none;border-color:var(--text)}
+.admin-box textarea{resize:vertical;min-height:80px}
+.admin-box .btn-row{display:flex;gap:8px;margin-top:20px}
+.admin-box .btn-row button{flex:1;padding:11px;border-radius:10px;font-weight:600;font-size:.85rem;cursor:pointer;border:none;transition:.2s}
+.admin-box .btn-save{background:var(--accent);color:#fff}
+.admin-box .btn-save:hover{background:var(--accent2)}
+.admin-box .btn-cancel{background:var(--border);color:var(--text2)}
+.admin-box .btn-cancel:hover{color:var(--text)}
+.admin-box .btn-delete{background:#fee2e2;color:#dc2626}
+.admin-box .btn-delete:hover{background:#fecaca}
+.admin-close{
+  position:absolute;top:16px;right:16px;width:36px;height:36px;
+  border-radius:50%;border:none;background:var(--border);color:var(--text2);
+  font-size:1.1rem;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center
+}
+.admin-close:hover{background:var(--text3);color:#fff}
+
+.login-box{text-align:center}
+.login-box h2{margin-bottom:8px}
+.login-box p{color:var(--text2);font-size:.85rem;margin-bottom:20px}
+.login-box input{max-width:260px;margin:12px auto;text-align:center;font-size:1.1rem;letter-spacing:4px;display:block}
+.login-error{color:#dc2626;font-size:.85rem;display:none;margin-bottom:8px}
+
+.admin-dash-btns{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.admin-dash-btns button{
+  padding:10px 20px;border-radius:10px;border:1.5px solid var(--border);
+  background:var(--surface);font-size:.85rem;font-weight:600;cursor:pointer;transition:.2s;color:var(--text)
+}
+.admin-dash-btns button:hover{border-color:var(--text)}
+.admin-dash-btns .danger{color:#dc2626;border-color:#fecaca}
+.admin-dash-btns .danger:hover{background:#fef2f2}
+
+.item-actions{display:flex;gap:4px;margin-top:10px}
+.item-actions button{
+  padding:5px 14px;border-radius:8px;border:none;font-size:.75rem;
+  font-weight:600;cursor:pointer;transition:.2s
+}
+.item-actions .edit-btn{background:#e0f2fe;color:#0369a1}
+.item-actions .delete-btn{background:#fee2e2;color:#dc2626}
+.item-actions .edit-btn:hover{background:#bae6fd}
+.item-actions .delete-btn:hover{background:#fecaca}
+
+@media(max-width:640px){
+  .hero-section{padding:80px 20px 32px}
+  .content-wrap,.tabs-wrap{padding:0 16px}
+  .card{padding:18px}
+  .admin-box{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="." class="logo">sem117_</a>
+  <div class="links">
+    <a href=".">home</a>
+    <a href="community.html" class="active">community</a>
+  </div>
+</nav>
+
+<div class="hero-section">
+  <h1>community</h1>
+  <p>Sondaggi, spoiler e messaggi direttamente da Sem117_. Partecipa anche tu!</p>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="polls">📊 sondaggi <span class="count" id="pollCount">0</span></button>
+    <button class="tab" data-tab="spoilers">👀 spoiler <span class="count" id="spoilerCount">0</span></button>
+    <button class="tab" data-tab="messages">💬 messaggi <span class="count" id="msgCount">0</span></button>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <div id="pollsTab"></div>
+  <div id="spoilersTab" style="display:none"></div>
+  <div id="messagesTab" style="display:none"></div>
+</div>
+
+<div class="admin-bar" id="adminBar">
+  <button class="admin-btn" id="adminToggle" title="Admin">⚙</button>
+</div>
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box" id="adminBox">
+    <button class="admin-close" onclick="window.closeAdmin()">✕</button>
+    <div id="adminContent"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+import { getFirestore, collection, addDoc, getDocs, updateDoc, deleteDoc, doc, query, orderBy, onSnapshot, Timestamp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA8xnc3XgpxBBocV6CPDUqC3WfaygkgzuY",
+  authDomain: "sem117-community.firebaseapp.com",
+  projectId: "sem117-community",
+  storageBucket: "sem117-community.firebasestorage.app",
+  messagingSenderId: "187803387562",
+  appId: "1:187803387562:web:3138b1c53b7bbb9317b2d3",
+  measurementId: "G-L1GJCJB36J"
+};
+
+const ADMIN_PASSWORD = "sem117admin";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let isAdmin = sessionStorage.getItem('sem117_admin') === 'true';
+let editingId = null;
+let editingType = null;
+let currentTab = 'polls';
+let polls = []; let spoilers = []; let messages = [];
+
+function renderPolls() {
+  const el = document.getElementById('pollsTab');
+  document.getElementById('pollCount').textContent = polls.length;
+  if (!polls.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">📊</div><p>Ancora nessun sondaggio. Torna presto!</p></div>';
+    return;
+  }
+  el.innerHTML = polls.map(p => {
+    const totalVotes = p.options.reduce((s,o) => s + (o.votes||0), 0) || 1;
+    const voted = localStorage.getItem('voted_'+p.id);
+    return `<div class="card">
+      <div class="card-badges"><span class="badge badge-poll">sondaggio</span></div>
+      <div class="card-question">${p.question}</div>
+      ${p.options.map((o,i) => {
+        const pct = Math.round((o.votes||0)/totalVotes*100);
+        return `<div class="poll-option">
+          ${voted
+            ? `<div class="poll-option-bar" style="width:${pct}%"></div>
+               <span class="poll-option-text">${o.text}</span>
+               <span class="poll-option-pct">${pct}%</span>`
+            : `<input type="radio" name="poll_${p.id}" value="${i}" id="opt_${p.id}_${i}">
+               <label for="opt_${p.id}_${i}">${o.text}</label>`
+          }
+        </div>`
+      }).join('')}
+      ${!voted
+        ? `<button class="vote-btn" onclick="window.vote('${p.id}')">Vota</button>`
+        : '<div class="voted-text">✓ Hai già votato</div>'
+      }
+      ${isAdmin ? `<div class="item-actions">
+        <button class="edit-btn" onclick="window.editItem('poll','${p.id}')">modifica</button>
+        <button class="delete-btn" onclick="window.deleteItem('polls','${p.id}')">elimina</button>
+      </div>` : ''}
+      <div class="card-meta">${totalVotes-1} voti totali</div>
+    </div>`
+  }).join('');
+}
+
+function renderSpoilers() {
+  const el = document.getElementById('spoilersTab');
+  document.getElementById('spoilerCount').textContent = spoilers.length;
+  if (!spoilers.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">👀</div><p>Nessuno spoiler ancora... o forse sì?</p></div>';
+    return;
+  }
+  el.innerHTML = spoilers.map((s,i) => `
+    <div class="card" style="animation-delay:${i*0.05}s">
+      <div class="card-badges"><span class="badge badge-spoiler">spoiler</span></div>
+      <div class="spoiler-box">
+        <div class="spoiler-blur" onclick="this.classList.toggle('revealed')">${s.text}</div>
+      </div>
+      <div class="card-meta">${new Date(s.createdAt?.toMillis?.()||Date.now()).toLocaleDateString('it-IT')}</div>
+      ${isAdmin ? `<div class="item-actions">
+        <button class="edit-btn" onclick="window.editItem('spoiler','${s.id}')">modifica</button>
+        <button class="delete-btn" onclick="window.deleteItem('spoilers','${s.id}')">elimina</button>
+      </div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderMessages() {
+  const el = document.getElementById('messagesTab');
+  document.getElementById('msgCount').textContent = messages.length;
+  if (!messages.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">💬</div><p>Nessun messaggio per ora.</p></div>';
+    return;
+  }
+  el.innerHTML = messages.map((m,i) => `
+    <div class="card" style="animation-delay:${i*0.05}s">
+      <div class="card-badges"><span class="badge badge-message">messaggio</span></div>
+      <div class="card-question" style="font-weight:500;font-size:.95rem">${m.text}</div>
+      <div class="card-meta">${new Date(m.createdAt?.toMillis?.()||Date.now()).toLocaleDateString('it-IT')}</div>
+      ${isAdmin ? `<div class="item-actions">
+        <button class="edit-btn" onclick="window.editItem('message','${m.id}')">modifica</button>
+        <button class="delete-btn" onclick="window.deleteItem('messages','${m.id}')">elimina</button>
+      </div>` : ''}
+    </div>
+  `).join('');
+}
+
+window.vote = async function(pollId) {
+  const selected = document.querySelector(`input[name="poll_${pollId}"]:checked`);
+  if (!selected) return;
+  const idx = parseInt(selected.value);
+  if (localStorage.getItem('voted_'+pollId)) return;
+  const poll = polls.find(p => p.id === pollId);
+  if (!poll) return;
+  poll.options[idx].votes = (poll.options[idx].votes||0) + 1;
+  localStorage.setItem('voted_'+pollId, 'true');
+  await updateDoc(doc(db, 'polls', pollId), { options: poll.options });
+};
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    ['polls','spoilers','messages'].forEach(id => {
+      document.getElementById(id+'Tab').style.display = id === tab.dataset.tab ? '' : 'none';
+    });
+    currentTab = tab.dataset.tab;
+  });
+});
+
+document.getElementById('adminToggle').addEventListener('click', () => {
+  document.getElementById('adminPanel').classList.add('open');
+  if (isAdmin) window.showAdminDashboard();
+  else showLogin();
+});
+
+window.closeAdmin = function() { document.getElementById('adminPanel').classList.remove('open'); editingId = null; };
+
+function showLogin() {
+  document.getElementById('adminContent').innerHTML = `
+    <div class="login-box">
+      <h2>accesso admin</h2>
+      <p>Solo Sem117_ può entrare qui.</p>
+      <input type="password" id="adminPwd" placeholder="password" onkeydown="if(event.key==='Enter')window.checkPwd()">
+      <div class="login-error" id="loginError">Password errata. Riprova.</div>
+      <div class="btn-row"><button class="btn-save" onclick="window.checkPwd()">entra</button></div>
+    </div>`;
+}
+
+window.checkPwd = function() {
+  const pwd = document.getElementById('adminPwd').value;
+  if (pwd === ADMIN_PASSWORD) {
+    sessionStorage.setItem('sem117_admin', 'true');
+    isAdmin = true;
+    renderPolls(); renderSpoilers(); renderMessages();
+    window.showAdminDashboard();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+  }
+};
+
+window.showAdminDashboard = function() {
+  document.getElementById('adminContent').innerHTML = `
+    <h2>dashboard admin</h2>
+    <p style="color:var(--text2);font-size:.88rem;margin-bottom:6px">Ciao Sem117_! 👋</p>
+    <p style="color:var(--text3);font-size:.82rem;margin-bottom:16px">Cosa vuoi pubblicare oggi?</p>
+    <div class="admin-dash-btns">
+      <button onclick="window.newItem('polls')">📊 Sondaggio</button>
+      <button onclick="window.newItem('spoilers')">👀 Spoiler</button>
+      <button onclick="window.newItem('messages')">💬 Messaggio</button>
+    </div>
+    <div style="margin-top:12px">
+      <button class="danger admin-dash-btns" onclick="window.logout()" style="border-color:#fecaca;color:#dc2626;padding:8px 18px;border-radius:10px;border:1.5px solid;font-weight:600;cursor:pointer;font-size:.82rem;background:none">esci</button>
+    </div>
+  `;
+};
+
+window.logout = function() {
+  sessionStorage.removeItem('sem117_admin');
+  isAdmin = false;
+  renderPolls(); renderSpoilers(); renderMessages();
+  window.closeAdmin();
+};
+
+window.newItem = function(type) {
+  editingId = null; editingType = type;
+  if (type === 'polls') showPollForm();
+  else if (type === 'spoilers') showSpoilerForm();
+  else showMessageForm();
+};
+
+window.editItem = function(type, id) {
+  editingId = id; editingType = type;
+  if (type === 'poll') { const p = polls.find(x => x.id === id); if (p) showPollForm(p); }
+  else if (type === 'spoiler') { const s = spoilers.find(x => x.id === id); if (s) showSpoilerForm(s); }
+  else { const m = messages.find(x => x.id === id); if (m) showMessageForm(m); }
+};
+
+function showPollForm(existing) {
+  document.getElementById('adminContent').innerHTML = `
+    <h2>${existing ? 'modifica' : 'nuovo'} sondaggio</h2>
+    <label>Domanda</label>
+    <input id="pollQ" value="${existing?.question||''}" placeholder="es. Che video vuoi vedere?">
+    <label>Opzioni (una per riga)</label>
+    <textarea id="pollOpts" rows="4" placeholder="Opzione 1&#10;Opzione 2&#10;Opzione 3">${existing?.options?.map(o=>o.text).join('\n')||''}</textarea>
+    <div class="btn-row">
+      <button class="btn-save" onclick="window.savePoll()">${existing ? 'salva modifiche' : 'pubblica sondaggio'}</button>
+      <button class="btn-cancel" onclick="window.showAdminDashboard()">indietro</button>
+    </div>
+  `;
+}
+
+function showSpoilerForm(existing) {
+  document.getElementById('adminContent').innerHTML = `
+    <h2>${existing ? 'modifica' : 'nuovo'} spoiler</h2>
+    <label>Testo spoiler</label>
+    <textarea id="spoilerText" rows="3" placeholder="Scrivi lo spoiler...">${existing?.text||''}</textarea>
+    <div class="btn-row">
+      <button class="btn-save" onclick="window.saveSpoiler()">${existing ? 'salva modifiche' : 'pubblica spoiler'}</button>
+      <button class="btn-cancel" onclick="window.showAdminDashboard()">indietro</button>
+    </div>
+  `;
+}
+
+function showMessageForm(existing) {
+  document.getElementById('adminContent').innerHTML = `
+    <h2>${existing ? 'modifica' : 'nuovo'} messaggio</h2>
+    <label>Messaggio per la community</label>
+    <textarea id="msgText" rows="3" placeholder="Scrivi il tuo messaggio...">${existing?.text||''}</textarea>
+    <div class="btn-row">
+      <button class="btn-save" onclick="window.saveMessage()">${existing ? 'salva modifiche' : 'pubblica messaggio'}</button>
+      <button class="btn-cancel" onclick="window.showAdminDashboard()">indietro</button>
+    </div>
+  `;
+}
+
+window.savePoll = async function() {
+  const q = document.getElementById('pollQ').value.trim();
+  const opts = document.getElementById('pollOpts').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if (!q || opts.length < 2) return;
+  const data = { question: q, options: opts.map(t => ({ text: t, votes: 0 })), createdAt: Timestamp.now() };
+  if (editingId) await updateDoc(doc(db, 'polls', editingId), data);
+  else await addDoc(collection(db, 'polls'), data);
+  editingId = null;
+  window.showAdminDashboard();
+};
+
+window.saveSpoiler = async function() {
+  const text = document.getElementById('spoilerText').value.trim();
+  if (!text) return;
+  const data = { text, createdAt: Timestamp.now() };
+  if (editingId) await updateDoc(doc(db, 'spoilers', editingId), data);
+  else await addDoc(collection(db, 'spoilers'), data);
+  editingId = null;
+  window.showAdminDashboard();
+};
+
+window.saveMessage = async function() {
+  const text = document.getElementById('msgText').value.trim();
+  if (!text) return;
+  const data = { text, createdAt: Timestamp.now() };
+  if (editingId) await updateDoc(doc(db, 'messages', editingId), data);
+  else await addDoc(collection(db, 'messages'), data);
+  editingId = null;
+  window.showAdminDashboard();
+};
+
+window.deleteItem = async function(col, id) {
+  if (!confirm('Eliminare definitivamente?')) return;
+  await deleteDoc(doc(db, col, id));
+};
+
+onSnapshot(query(collection(db, 'polls'), orderBy('createdAt', 'desc')), snap => {
+  polls = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderPolls();
+});
+onSnapshot(query(collection(db, 'spoilers'), orderBy('createdAt', 'desc')), snap => {
+  spoilers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderSpoilers();
+});
+onSnapshot(query(collection(db, 'messages'), orderBy('createdAt', 'desc')), snap => {
+  messages = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  renderMessages();
+});
+</script>
+</body>
+</html>
